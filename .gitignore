@@ -1,0 +1,40 @@
+# Model checkpoints (upload to HuggingFace instead)
+logs/
+*.safetensors
+*.bin
+
+# Training artifacts
+wandb/
+outputs/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Environment
+.env
+.venv/
+*.lock
+
+# OS
+.DS_Store
+._*
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary
+_to_delete/
+*.backup
+*.bak
+tmp/
