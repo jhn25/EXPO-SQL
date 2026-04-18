@@ -4,13 +4,19 @@ Official implementation of **EXPO-SQL**, accepted at **ACL 2026 Findings**.
 
 **EXPO** stands for **EX**ecution-based **P**olicy **O**ptimization. It is a reinforcement learning framework that leverages SQL execution feedback to provide **clause-level reward signals** for Text-to-SQL generation, instead of conventional query-level rewards. By analyzing execution results through diff type classification and clause-wise incremental execution, EXPO-SQL identifies candidate erroneous clauses and assigns fine-grained rewards accordingly.
 
-## Method Overview
+## Clause-Level Reward Design
 
-EXPO-SQL classifies execution results into three cases and designs clause-level rewards for each:
+Given a generated SQL query $O = (c_1, c_2, \ldots, c_n)$ composed of clauses, EXPO-SQL classifies the execution outcome into three cases and assigns rewards per clause:
 
-1. **Correct Result**: All clauses receive positive reward (+1.5)
-2. **Incorrect Result**: Diff type classification + clause-wise incremental execution identify erroneous clauses (-0.5), while correct clauses receive +0.5
-3. **Execution Error**: Error message parsing + clause-level tracing identify root cause clauses (-1.5), while other clauses receive -0.5
+| Case | Condition | Reward for $C_{\text{err}}$ | Reward for other clauses |
+|------|-----------|:---:|:---:|
+| **Correct Result** | $R_{pred} = R_{gold}$ | — (all correct) | **+1.5** |
+| **Incorrect Result** | $R_{pred} \neq R_{gold}$, executable | **−0.5** | +0.5 |
+| **Execution Error** | query fails to execute | **−1.5** | −0.5 |
+
+$C_{\text{err}}$ denotes the set of candidate erroneous clauses, identified via:
+- **Incorrect Result**: 10 diff types (column/row/value axes) classify the result difference, then clause-wise incremental execution narrows down the causal clauses.
+- **Execution Error**: error message parsing extracts the faulty identifier, then clause-level tracing follows SQL's logical execution order to find the root cause.
 
 ## Project Structure
 
@@ -165,13 +171,14 @@ Uses [Spider test suite evaluation](https://github.com/taoyds/test-suite-sql-eva
 
 Since EXPO-SQL-7B uses different checkpoints for different benchmarks (BIRD vs Spider), we release both:
 
-| Model | HuggingFace | Best Benchmark |
-|-------|-------------|----------------|
-| EXPO-SQL-7B (BIRD)   | [Coming soon]() | BIRD Dev 71.3 |
-| EXPO-SQL-7B (Spider) | [Coming soon]() | Spider 88.5 / 89.1 |
-| EXPO-SQL-14B         | [Coming soon]() | All benchmarks |
-| EXPO-SQL + OmniSQL-7B  | [Coming soon]() | BIRD 72.5 |
-| EXPO-SQL + OmniSQL-14B | [Coming soon]() | BIRD 73.2 |
+| Model | HuggingFace |
+|-------|-------------|
+| EXPO-SQL-7B (BIRD)   | [jhn23/EXPO-SQL-7B-bird](https://huggingface.co/jhn23/EXPO-SQL-7B-bird) |
+| EXPO-SQL-7B (Spider) | [jhn23/EXPO-SQL-7B-spider](https://huggingface.co/jhn23/EXPO-SQL-7B-spider) |
+| EXPO-SQL-14B         | [jhn23/EXPO-SQL-14B](https://huggingface.co/jhn23/EXPO-SQL-14B) |
+| EXPO-SQL + OmniSQL-7B  | [jhn23/EXPO-SQL-omnisql-7b](https://huggingface.co/jhn23/EXPO-SQL-omnisql-7b) |
+| EXPO-SQL + OmniSQL-14B | [jhn23/EXPO-SQL-omnisql-14b](https://huggingface.co/jhn23/EXPO-SQL-omnisql-14b) |
+| EXPO-SQL + DeepSeek-6.7B | [jhn23/EXPO-SQL-deepseek-6.7b](https://huggingface.co/jhn23/EXPO-SQL-deepseek-6.7b) |
 
 ## Reproducibility Note
 
