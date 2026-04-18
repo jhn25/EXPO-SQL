@@ -4,15 +4,6 @@ Official implementation of **EXPO-SQL**, accepted at **ACL 2026 Findings**.
 
 **EXPO** stands for **EX**ecution-based **P**olicy **O**ptimization. It is a reinforcement learning framework that leverages SQL execution feedback to provide **clause-level reward signals** for Text-to-SQL generation, instead of conventional query-level rewards. By analyzing execution results through diff type classification and clause-wise incremental execution, EXPO-SQL identifies candidate erroneous clauses and assigns fine-grained rewards accordingly.
 
-## Key Results
-
-| Method | Base Model | Spider (Dev) | Spider (Test) | BIRD (Dev) |
-|--------|-----------|:---:|:---:|:---:|
-| EXPO-SQL | Qwen2.5-Coder-7B | **88.5** | **89.1** | **71.3** |
-| EXPO-SQL | Qwen2.5-Coder-14B | **89.2** | **89.5** | **73.0** |
-
-Evaluation protocol: N=8, Temperature=0.8, pass@8 (BIRD) / major voting (Spider).
-
 ## Method Overview
 
 EXPO-SQL classifies execution results into three cases and designs clause-level rewards for each:
