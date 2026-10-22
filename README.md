@@ -194,11 +194,22 @@ The provided prediction files in `results/outputs/` were generated on the traini
 ## Citation
 
 ```bibtex
-@inproceedings{expo-sql-2026,
-    title={EXPO-SQL: Execution-based Clause-level Policy Optimization for Text-to-SQL},
-    author={},
-    booktitle={Findings of the Association for Computational Linguistics: ACL 2026},
-    year={2026}
+@inproceedings{lee-etal-2026-expo,
+    title = "{EXPO}-{SQL}: Execution-based Clause-level Policy Optimization for Text-to-{SQL}",
+    author = "Lee, Jaehoon  and
+      Na, CheolWon  and
+      Bae, Suyoung  and
+      Lee, Jin-Seop  and
+      Lee, Jihyung  and
+      Choi, YunSeok  and
+      Lee, Jee-Hyong",
+    booktitle = "Findings of the Association for Computational Linguistics: ACL 2026",
+    month = jul,
+    year = "2026",
+    address = "San Diego, California, United States",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.findings-acl.1107/",
+    pages = "22000--22019"
 }
 ```
 
